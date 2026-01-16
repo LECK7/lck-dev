@@ -1,0 +1,115 @@
+.skills {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  background: #0e0f13;
+}
+
+.skillsContainer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.skills h2 {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 3.5rem;
+  color: #f4f4f5;
+  letter-spacing: -0.02em;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  gap: 0.9rem;
+  justify-content: center;
+}
+
+.skill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #14151b, #0e0f13);
+  color: #e5e7eb;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  cursor: default;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.skillIcon {
+  font-size: 1rem;
+  color: #a1a1aa;
+  display: flex;
+  transition: color 0.3s ease;
+}
+
+.skill:hover {
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9),
+              0 18px 40px rgba(0, 0, 0, 0.75);
+}
+
+.skill:hover .skillIcon {
+  color: #f4f4f5;
+}
+
+@media (max-width: 900px) {
+  .skillsGrid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.75rem;
+    justify-items: center;
+    max-width: 90%;
+    margin: 0 auto;
+  }
+  .skill {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.85rem;
+  }
+  .skillIcon {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .skillsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .skill {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+  }
+  .skillIcon {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .skillsGrid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    max-width: 80%;
+    margin: 0 auto;
+  }
+  .skill {
+    width: 100%;
+    justify-content: center;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.75rem;
+  }
+  .skillIcon {
+    font-size: 0.8rem;
+  }
+  .skills h2 {
+    font-size: 2rem;
+  }
+}

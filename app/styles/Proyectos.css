@@ -1,0 +1,190 @@
+.projects {
+  min-height: 100vh;
+  background: #0e0f13;
+}
+
+.projectsContainer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.projects h2 {
+  color: #f4f4f5;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 3.5rem;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 140px;
+  margin-left: 15%;
+  gap: 0.5rem;
+  grid-auto-flow: dense;
+}
+
+.card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  text-decoration: none;
+  min-height: 100%;
+  color: #f4f4f5;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  display: flex;
+  flex-direction: column;
+
+  transition:
+    transform 0.35s cubic-bezier(.2,.8,.2,1),
+    box-shadow 0.35s cubic-bezier(.2,.8,.2,1),
+    border-color 0.35s ease;
+}
+
+.cardMedia {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+}
+
+/* OVERLAY */
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(14, 15, 19, 0.9),
+    rgba(14, 15, 19, 0.35),
+    rgba(14, 15, 19, 0.15)
+  );
+}
+
+/* CONTENT */
+.cardContent {
+  position: relative;
+  padding: 1.5rem;
+  z-index: 2;
+}
+
+.cardContent h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.cardContent p {
+  font-size: 0.9rem;
+  color: #d4d4d8;
+  line-height: 1.5;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.8),
+    0 30px 80px rgba(0, 0, 0, 0.65);
+}
+
+.card.large {
+  grid-column: span 6;
+  grid-row: span 3;
+}
+
+.card.horizontal {
+  grid-column: span 6;
+  grid-row: span 2;
+}
+
+.card.vertical {
+  grid-column: span 4;
+  grid-row: span 3;
+}
+
+.card.small {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+
+
+@media (max-width: 1024px) {
+  .projectsContainer {
+    padding: 5rem 2rem;
+  }
+
+  .projectsGrid {
+    margin-left: 5%;
+    gap: 0.6rem;
+    grid-auto-rows: 130px;
+  }
+
+  .card.large,
+  .card.horizontal {
+    grid-column: span 6;
+  }
+
+  .card.vertical,
+  .card.small {
+    grid-column: span 4;
+  }
+}
+
+@media (max-width: 768px) {
+  .projectsGrid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 120px;
+    margin-left: 0;
+  }
+
+  .card.large,
+  .card.horizontal {
+    grid-column: span 4;
+  }
+
+  .card.vertical,
+  .card.small {
+    grid-column: span 2;
+  }
+
+  .cardContent h3 {
+    font-size: 1.1rem;
+  }
+
+  .cardContent p {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .projectsContainer {
+    padding: 4rem 1rem;
+  }
+
+  .projectsGrid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 160px;
+    gap: 0.5rem;
+  }
+
+  .card {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+  }
+
+  .cardContent h3 {
+    font-size: 1rem;
+  }
+
+  .cardContent p {
+    font-size: 0.8rem;
+  }
+
+  .projects h2 {
+    font-size: 2rem;
+  }
+}
