@@ -87,7 +87,7 @@ export default function CVPage() {
           <div className="cvJob">
             <div className="cvJobHeader">
               <strong>Automóviles S.A. (Toyota)</strong>
-              <span>Nov 2024 – Feb 2025</span>
+              <span>Dic 2024 – Feb 2025</span>
             </div>
             <span className="cvSub">
               Soporte de Sistemas (Prácticas) · Huancayo

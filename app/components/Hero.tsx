@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import "../styles/Hero.css";
+import HeroBackground from "./HeroBackground";
 
 export default function Hero() {
   return (
     <section className="hero">
-      <div className="heroContainer heroGrid">
+      <HeroBackground />
 
+      <div className="heroContainer heroGrid">
         <div className="heroText">
           <h1 className="heroTitle animateTitle">
             Luis Alberto Gutierrez Taipe
@@ -17,8 +19,12 @@ export default function Hero() {
           </p>
 
           <div className="heroActions">
-            <a href="#projects" className="primaryBtn">Ver proyectos</a>
-            <a href="/cv" className="secondaryBtn">CV</a>
+            <a href="#projects" className="primaryBtn">
+              Ver proyectos
+            </a>
+            <a href="/cv" className="secondaryBtn">
+              CV
+            </a>
           </div>
         </div>
 
@@ -32,7 +38,6 @@ export default function Hero() {
             priority
           />
         </div>
-
       </div>
     </section>
   );

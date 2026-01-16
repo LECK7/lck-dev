@@ -2,19 +2,31 @@
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background:
-    radial-gradient(
-      circle at 30% 20%,
-      rgba(199, 184, 160, 0.08),
-      transparent 60%
-    ),
-    radial-gradient(
-      circle at bottom,
-      rgba(255, 255, 255, 0.03),
-      transparent 55%
-    ),
-    #0e0f13;
+  position: relative;
   overflow: hidden;
+  background: #0e0f13;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heroContainer {
+  position: relative;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background-color: #c7b8a0;
+  will-change: transform, opacity;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
 }
 
 .heroContainer {
@@ -23,6 +35,8 @@
   padding: 7rem 2rem 6rem;
   display: grid;
   gap: 2.4rem;
+  z-index: 1;
+  position: relative;
 }
 
 .heroGrid {
@@ -53,26 +67,6 @@
   animation-delay: 0.25s;
 }
 
-.heroCourses {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1.8rem;
-  opacity: 0;
-  transform: translateY(26px);
-  animation: fadeUp 1s cubic-bezier(.2,.8,.2,1) forwards;
-  animation-delay: 0.45s;
-}
-
-.courseBadge {
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  background: rgba(255, 255, 255, 0.05);
-  color: #e5e7eb;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
 .heroActions {
   display: flex;
   gap: 1.1rem;
@@ -80,7 +74,7 @@
   opacity: 0;
   transform: translateY(26px);
   animation: fadeUp 1s cubic-bezier(.2,.8,.2,1) forwards;
-  animation-delay: 0.65s;
+  animation-delay: 0.45s;
 }
 
 .primaryBtn,
@@ -98,19 +92,9 @@
   color: #0e0f13;
 }
 
-.primaryBtn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-}
-
-/* SECONDARY */
 .secondaryBtn {
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #a1a1aa;
-}
-
-.secondaryBtn:hover {
-  background: rgba(255, 255, 255, 0.05);
 }
 
 .heroImage {
@@ -119,35 +103,26 @@
   align-items: center;
   opacity: 0;
   animation: fadeScale 1.2s ease forwards;
-  animation-delay: 0.8s;
+  animation-delay: 0.6s;
 }
 
 .profileImage {
   width: 280px;
   height: 350px;
   object-fit: cover;
-  object-position: center 20%;
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.15);
-
   background: #0e0f13;
-
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.6),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-
-  transition:
-    transform 0.35s cubic-bezier(.2,.8,.2,1),
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
 }
 
 .profileImage:hover {
   transform: translateY(-6px) scale(1.02);
   border-color: rgba(255, 255, 255, 0.8);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.9),
-    0 30px 80px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9),
+              0 30px 80px rgba(0, 0, 0, 0.7);
 }
 
 @keyframes fadeUp {
@@ -164,115 +139,17 @@
   }
 }
 
-@media (max-width: 1024px) {
-  .heroContainer {
-    padding: 5rem 2rem 4rem;
-  }
-
-  .heroGrid {
-    grid-template-columns: 1fr 220px;
-    gap: 3rem;
-  }
-
-  .profileImage {
-    width: 200px;
-    height: 300px;
-  }
-
-  .heroSubtitle {
-    max-width: 420px;
-    font-size: 1.05rem;
-  }
-
-  .heroCourses {
-    margin-top: 1.5rem;
-  }
-
-  .heroActions {
-    margin-top: 2rem;
-  }
-}
-
 @media (max-width: 768px) {
-  .heroContainer {
-    padding: 4.5rem 1.5rem 3.5rem;
-  }
-
-  .heroGrid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .profileImage {
-    width: 180px;
-    height: 270px;
-    margin: 0 auto;
-  }
-
-  .heroTitle {
-    font-size: clamp(2.4rem, 5vw, 3rem);
-    text-align: center;
-  }
-
-  .heroSubtitle {
-    font-size: 1rem;
-    text-align: center;
-    max-width: 100%;
-  }
-
-  .heroCourses {
-    justify-content: center;
-    gap: 0.5rem;
-  }
-
-  .heroActions {
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-  }
-
-  .primaryBtn,
-  .secondaryBtn {
-    width: auto;
-    min-width: 180px;
-    text-align: center;
-  }
+  .heroGrid { grid-template-columns: 1fr; gap: 2rem; }
+  .profileImage { width: 180px; height: 270px; margin: 0 auto; }
+  .heroTitle { font-size: clamp(2.4rem, 5vw, 3rem); text-align: center; }
+  .heroSubtitle { font-size: 1rem; text-align: center; max-width: 100%; }
+  .heroActions { justify-content: center; flex-wrap: wrap; gap: 0.8rem; }
 }
 
 @media (max-width: 480px) {
-  .heroContainer {
-    padding: 3.5rem 1rem 3rem;
-  }
-
-  .profileImage {
-    width: 160px;
-    height: 240px;
-  }
-
-  .heroTitle {
-    font-size: clamp(1.8rem, 6vw, 2.6rem);
-    text-align: center;
-    line-height: 1.2;
-  }
-
-  .heroSubtitle {
-    font-size: 0.95rem;
-    line-height: 1.35;
-    text-align: center;
-  }
-
-  .heroCourses {
-    gap: 0.4rem;
-    justify-content: center;
-  }
-
-  .heroActions {
-    flex-direction: column;
-    gap: 0.7rem;
-  }
-
-  .primaryBtn,
-  .secondaryBtn {
-    width: 100%;
-  }
+  .profileImage { width: 160px; height: 240px; }
+  .heroTitle { font-size: clamp(1.8rem, 6vw, 2.6rem); text-align: center; line-height: 1.2; }
+  .heroSubtitle { font-size: 0.95rem; line-height: 1.35; text-align: center; }
+  .heroActions { flex-direction: column; gap: 0.7rem; }
 }
